@@ -151,11 +151,11 @@ t_ftsglShader	*ftsglShaderLoad(const char *path, GLenum type)
 t_ftsglShader	*ftsglShaderReload(t_ftsglShader *shader)
 {
 	GLint	status;
-	char	*shaderText;
+	void	*shaderText;
 
 	if (0 == shader->addr)
 		return (NULL);
-	shaderText = fileRead(shader->path, NULL);
+	shaderText = fileReadText(shader->path);
 	if (NULL == shaderText)
 		return (NULL);
 	glShaderSource(shader->addr, 1, (const char *const *)&shaderText, NULL);
