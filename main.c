@@ -5,7 +5,7 @@
 
 int	main(void)
 {
-	t_ftsglWindow	*window = ftsglWindowCreate(540, 540, "ftsgl");
+	t_ftsglWindow	*window = ftsglWindowCreate(1080, 720, "ftsgl");
 	if (NULL == window)
 		return (FTSGL_FAILURE);
 
