@@ -16,7 +16,7 @@ JPR_LIBFILE = $(JPR_LIBFILE_DIR)/libfile.h
 INCLUDES_DIRECTORIES = includes $(JPR_LIBMEM_DIR) $(JPR_LIBSTR_DIR) $(JPR_LIBFILE_DIR)
 INCLUDES = $(addprefix -I, $(INCLUDES_DIRECTORIES))
 
-LIBS = -lGL -lglfw -lGLEW
+LIBS = -lGL -lglfw -lGLEW -lm
 
 VPATH = sources
 SRCS =	main.c ftsglWindow.c ftsglRenderer.c ftsglImage.c ftsglColor.c ftsglQuad.c ftsglVector.c ftsglShader.c ftsglBufferObject.c ftsglVao.c
