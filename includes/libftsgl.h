@@ -1,7 +1,7 @@
 #ifndef LIBFTSGL_H
 # define LIBFTSGL_H
 
-# include "ftsglWindow.h"
+# include "ftsglContext.h"
 # include "ftsglRenderer.h"
 
 typedef enum e_FTSGL_EXIT_STATUS
