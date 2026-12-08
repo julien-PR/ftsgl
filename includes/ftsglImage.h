@@ -1,10 +1,6 @@
 #ifndef FTSGL_IMAGE_H
 # define FTSGL_IMAGE_H
 
-# include <stdlib.h>
-#include <arpa/inet.h>
-# define GLEW_STATIC
-# include <GL/glew.h>
 # include "libmem.h"
 # include "libfile.h"
 
