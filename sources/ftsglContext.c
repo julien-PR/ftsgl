@@ -84,6 +84,20 @@ t_ftsglContext	*ftsglContextInit(t_ftsglContextInfo info)
 	return (context);
 }
 
+void	ftsglLoop(t_ftsglContext *context)
+{
+	if (NULL == context)
+		return ;
+	while(!glfwWindowShouldClose(context->win))
+	{
+		glfwPollEvents();
+		if (context->update_func)
+			context->update_func(context);
+		glfwSwapBuffers(context->win);
+	}
+	return ;
+}
+
 void	ftsglContextDestroy(t_ftsglContext *context)
 {
 	if (NULL == context)
@@ -91,6 +105,14 @@ void	ftsglContextDestroy(t_ftsglContext *context)
 	glfwDestroyWindow(context->win);
 	glfwTerminate();
 	free(context);
+	return ;
+}
+
+void	ftsglSetFrameUpdateCallback(t_ftsglContext *context, t_ftsglFrameUpdateFunc fn)
+{
+	if (NULL == context)
+		return ;
+	context->update_func = fn;
 	return ;
 }
 
