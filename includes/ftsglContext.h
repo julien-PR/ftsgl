@@ -13,6 +13,12 @@ typedef void	(*t_ftsglWindowcloseFunc)(void *ptr);
 
 typedef void	(*t_ftsglFramebuffersizeFunc)(void *ptr, int width, int height);
 
+typedef struct s_ftsglCallBackFunc
+{
+	void	*fun;
+	void	*arg;
+}	t_ftsglCallBackFunc;
+
 typedef struct s_ftsglContextInfo
 {
 	int			width;
@@ -22,11 +28,11 @@ typedef struct s_ftsglContextInfo
 
 typedef struct s_ftsglContext
 {
-	GLFWwindow					*win;
-	t_ftsglFrameUpdateFunc		update_func;
-	t_ftsglKeyFunc				key_func;
-	t_ftsglWindowcloseFunc		window_close_func;
-	t_ftsglFramebuffersizeFunc	frame_buffer_size_func;
+	GLFWwindow			*win;
+	t_ftsglCallBackFunc	cbfn_update;
+	t_ftsglCallBackFunc	cbfn_key;
+	t_ftsglCallBackFunc	cbfn_frame_buffer_size;
+	t_ftsglCallBackFunc	cbfn_window_close;
 }	t_ftsglContext;
 
 t_ftsglContext	*ftsglContextInit(t_ftsglContextInfo info);
@@ -35,12 +41,12 @@ void	ftsglLoop(t_ftsglContext *context);
 
 void	ftsglContextDestroy(t_ftsglContext *context);
 
-void	ftsglSetFrameUpdateCallback(t_ftsglContext *context, t_ftsglFrameUpdateFunc fn);
+void	ftsglSetFrameUpdateCallback(t_ftsglContext *context, t_ftsglFrameUpdateFunc fn, void *arg);
 
-void	ftsglSetKeyCallback(t_ftsglContext *context, t_ftsglKeyFunc fn);
+void	ftsglSetKeyCallback(t_ftsglContext *context, t_ftsglKeyFunc fn, void *arg);
 
-void	ftsglSetWindowCloseCallback(t_ftsglContext *context, t_ftsglWindowcloseFunc fn);
+void	ftsglSetWindowCloseCallback(t_ftsglContext *context, t_ftsglWindowcloseFunc fn, void *arg);
 
-void	ftsglSetFrameBufferSizeCallback(t_ftsglContext *context, t_ftsglFramebuffersizeFunc fn);
+void	ftsglSetFrameBufferSizeCallback(t_ftsglContext *context, t_ftsglFramebuffersizeFunc fn, void *arg);
 
 #endif

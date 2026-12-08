@@ -12,9 +12,9 @@ static void	key_callback(GLFWwindow *window, int key, int scancode, int action, 
 {
 	t_ftsglContext	*context = glfwGetWindowUserPointer(window);
 
-	if (NULL == context)
+	if (NULL == context || NULL == context->cbfn_key.fun)
 		return ;
-	context->key_func(context, key, scancode, action, mods);
+	((t_ftsglKeyFunc)context->cbfn_key.fun)(context->cbfn_key.arg, key, scancode, action, mods);
 	return ;
 }
 
@@ -22,9 +22,9 @@ static void	window_close_callback(GLFWwindow *window)
 {
 	t_ftsglContext	*context = glfwGetWindowUserPointer(window);
 
-	if (NULL == context)
+	if (NULL == context || NULL == context->cbfn_window_close.fun)
 		return ;
-	context->window_close_func(context);
+	((t_ftsglWindowcloseFunc)context->cbfn_window_close.fun)(context->cbfn_window_close.arg);
 	return ;
 }
 
@@ -32,12 +32,9 @@ static void	window_frame_buffer_size_callback(GLFWwindow *window, int w, int h)
 {
 	t_ftsglContext	*context = glfwGetWindowUserPointer(window);
 
-	if (NULL == context)
+	if (NULL == context || NULL == context->cbfn_frame_buffer_size.fun)
 		return ;
-	context->frame_buffer_size_func(context, w, h);
-	if (w == 0 || h == 0)
-		return ;
-	glViewport(0, 0, w, h);
+	((t_ftsglFramebuffersizeFunc)context->cbfn_frame_buffer_size.fun)(context->cbfn_frame_buffer_size.arg, w, h);
 	return ;
 }
 
@@ -91,8 +88,8 @@ void	ftsglLoop(t_ftsglContext *context)
 	while(!glfwWindowShouldClose(context->win))
 	{
 		glfwPollEvents();
-		if (context->update_func)
-			context->update_func(context);
+		if (context->cbfn_update.fun)
+			((t_ftsglFrameUpdateFunc)context->cbfn_update.fun)(context->cbfn_update.arg);
 		glfwSwapBuffers(context->win);
 	}
 	return ;
@@ -108,34 +105,38 @@ void	ftsglContextDestroy(t_ftsglContext *context)
 	return ;
 }
 
-void	ftsglSetFrameUpdateCallback(t_ftsglContext *context, t_ftsglFrameUpdateFunc fn)
+void	ftsglSetFrameUpdateCallback(t_ftsglContext *context, t_ftsglFrameUpdateFunc func, void *arg)
 {
 	if (NULL == context)
 		return ;
-	context->update_func = fn;
+	context->cbfn_update.fun = func;
+	context->cbfn_update.arg = arg;
 	return ;
 }
 
-void	ftsglSetKeyCallback(t_ftsglContext *context, t_ftsglKeyFunc fn)
+void	ftsglSetKeyCallback(t_ftsglContext *context, t_ftsglKeyFunc func, void *arg)
 {
 	if (NULL == context)
 		return ;
-	context->key_func = fn;
+	context->cbfn_key.fun = func;
+	context->cbfn_key.arg = arg;
 	return ;
 }
 
-void	ftsglSetWindowCloseCallback(t_ftsglContext *context, t_ftsglWindowcloseFunc fn)
+void	ftsglSetWindowCloseCallback(t_ftsglContext *context, t_ftsglWindowcloseFunc func, void *arg)
 {
 	if (NULL == context)
 		return ;
-	context->window_close_func = fn;
+	context->cbfn_window_close.fun = func;
+	context->cbfn_window_close.arg = arg;
 	return ;
 }
 
-void	ftsglSetFrameBufferSizeCallback(t_ftsglContext *context, t_ftsglFramebuffersizeFunc fn)
+void	ftsglSetFrameBufferSizeCallback(t_ftsglContext *context, t_ftsglFramebuffersizeFunc func, void *arg)
 {
 	if (NULL == context)
 		return ;
-	context->frame_buffer_size_func = fn;
+	context->cbfn_frame_buffer_size.fun = func;
+	context->cbfn_frame_buffer_size.arg = arg;
 	return ;
 }
