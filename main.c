@@ -31,7 +31,10 @@ static void	window_frame_buffer_size_callback(void *ptr, int w, int h)
 
 static void	update(void *ptr)
 {
-	(void)ptr;
+	t_ftsglRenderer	*renderer = ptr;
+	if (NULL == renderer)
+		return ;
+	ftsglRendererPresent(renderer);
 	return ;
 }
 
@@ -45,10 +48,9 @@ int	main(void)
 	t_ftsglContext	*context = ftsglContextInit(info);
 	if (NULL == context)
 		return (FTSGL_FAILURE);
-	ftsglSetKeyCallback(context, &key_callback);
-	ftsglSetWindowCloseCallback(context, &window_close_callback);
-	ftsglSetFrameBufferSizeCallback(context, &window_frame_buffer_size_callback);
-	ftsglSetFrameUpdateCallback(context, &update);
+	ftsglSetKeyCallback(context, &key_callback, NULL);
+	ftsglSetWindowCloseCallback(context, &window_close_callback, NULL);
+	ftsglSetFrameBufferSizeCallback(context, &window_frame_buffer_size_callback, NULL);
 
 	t_ftsglRenderer	*renderer = ftsglRendererCreate(context);
 	if (NULL == renderer)
@@ -56,6 +58,7 @@ int	main(void)
 		ftsglContextDestroy(context);
 		return (FTSGL_FAILURE);
 	}
+	ftsglSetFrameUpdateCallback(context, &update, renderer);
 
 	t_ftsglImage	*img = ftsglImageCreate("sample.png");
 	if (NULL == img)
