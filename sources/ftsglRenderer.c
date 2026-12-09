@@ -51,14 +51,21 @@ t_ftsglRenderer	*ftsglRendererCreate(t_ftsglContext *context)
 
 	ftsglBufferObjectSync(&renderer->vertexBuffer);
 	ftsglBufferObjectSync(&renderer->elementBuffer);
+	ftsglBufferObjectBind(&renderer->vertexBuffer);
+	ftsglBufferObjectBind(&renderer->elementBuffer);
 
 	t_ftsglShader			*shaders[] = {
 		ftsglShaderLoad("shaders/vertex_shader.glsl", GL_VERTEX_SHADER),
 		ftsglShaderLoad("shaders/fragment_shader.glsl", GL_FRAGMENT_SHADER)
 	};
+
 	renderer->program = ftsglProgramCreate(2, shaders, 0, "outColor");
 	ftsglProgramAttributeAdd(renderer->program, "position", GL_FLOAT, 2, sizeof(GLfloat) * 6, 0);
 	ftsglProgramAttributeAdd(renderer->program, "in_color", GL_FLOAT, 4, sizeof(GLfloat) * 6, (void *)(2 * sizeof(GLfloat)));
+
+	ftsglVaoUnbind(&renderer->vao);
+	ftsglBufferObjectUnbind(&renderer->vertexBuffer);
+	ftsglBufferObjectUnbind(&renderer->elementBuffer);
 	return (renderer);
 }
 
@@ -69,7 +76,7 @@ t_ftsglRenderer	*ftsglRendererPresent(t_ftsglRenderer *renderer)
 	ftsglVaoBind(&renderer->vao);
 	ftsglProgramUse(renderer->program);
 	glDrawElements(GL_TRIANGLES, (renderer->width * renderer->height) * 6, GL_UNSIGNED_INT, 0);
-	glBindVertexArray(0);
+	ftsglVaoUnbind(&renderer->vao);
 	return (renderer);
 }
 
