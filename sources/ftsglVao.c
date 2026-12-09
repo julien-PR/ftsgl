@@ -18,7 +18,12 @@ t_ftsglVao *ftsglVaoBind(t_ftsglVao *vao)
 
 t_ftsglVao	*ftsglVaoUnbind(t_ftsglVao *vao)
 {
+	GLint	bind_addr;
+
 	if (NULL == vao)
+		return (NULL);
+	glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &bind_addr);
+	if ((GLuint)bind_addr != vao->addr)
 		return (NULL);
 	glBindVertexArray(0);
 	return (vao);

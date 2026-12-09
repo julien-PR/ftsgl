@@ -61,7 +61,24 @@ t_ftsglBufferObject	*ftsglBufferObjectBind(t_ftsglBufferObject *buffer)
 
 t_ftsglBufferObject	*ftsglBufferObjectUnbind(t_ftsglBufferObject *buffer)
 {
+	GLint	bind_addr;
+	GLenum	pname;
+
 	if (NULL == buffer)
+		return (NULL);
+	switch (buffer->type)
+	{
+		case GL_ARRAY_BUFFER:
+			pname = GL_ARRAY_BUFFER_BINDING;
+			break;
+		case GL_ELEMENT_ARRAY_BUFFER:
+			pname = GL_ELEMENT_ARRAY_BUFFER_BINDING;
+			break;
+		default:
+			pname = GL_NONE;
+	}
+	glGetIntegerv(pname, &bind_addr);
+	if ((GLuint)bind_addr != buffer->addr)
 		return (NULL);
 	glBindBuffer(buffer->type, 0);
 	return (buffer);
