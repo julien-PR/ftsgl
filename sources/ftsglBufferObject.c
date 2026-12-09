@@ -56,7 +56,7 @@ t_ftsglBufferObject	*ftsglBufferObjectBind(t_ftsglBufferObject *buffer)
 	if (NULL == buffer)
 		return (NULL);
 	glBindBuffer(buffer->type, buffer->addr);
-	return ;
+	return (buffer);
 }
 
 t_ftsglBufferObject	*ftsglBufferObjectUnbind(t_ftsglBufferObject *buffer)
@@ -64,7 +64,7 @@ t_ftsglBufferObject	*ftsglBufferObjectUnbind(t_ftsglBufferObject *buffer)
 	if (NULL == buffer)
 		return (NULL);
 	glBindBuffer(buffer->type, 0);
-	return ;
+	return (buffer);
 }
 
 void	ftsglBufferObjectDestroy(t_ftsglBufferObject *buffer)
