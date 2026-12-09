@@ -25,6 +25,10 @@ t_ftsglBufferObject	*ftsglBufferObjectDataUpdate(t_ftsglBufferObject *buffer, GL
 
 t_ftsglBufferObject	*ftsglBufferObjectSync(t_ftsglBufferObject *buffer);
 
+t_ftsglBufferObject	*ftsglBufferObjectBind(t_ftsglBufferObject *buffer);
+
+t_ftsglBufferObject	*ftsglBufferObjectUnbind(t_ftsglBufferObject *buffer);
+
 void	ftsglBufferObjectDestroy(t_ftsglBufferObject *buffer);
 
 #endif

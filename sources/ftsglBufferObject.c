@@ -11,8 +11,9 @@ t_ftsglBufferObject	ftsglBufferObjectGen(GLenum type, GLsizeiptr size, GLenum us
 	if (NULL == buffer.data)
 		return ((t_ftsglBufferObject){0});
 	glGenBuffers(1, &buffer.addr);
-	glBindBuffer(type, buffer.addr);
+	ftsglBufferObjectBind(&buffer);
 	glBufferData(buffer.type, size, NULL, usage);
+	ftsglBufferObjectUnbind(&buffer);
 	return (buffer);
 }
 
@@ -34,7 +35,9 @@ t_ftsglBufferObject	*ftsglBufferObjectDataUpdate(t_ftsglBufferObject *buffer, GL
 	if (offset + size > buffer->capacity)
 		return (buffer);
 	memCopy(buffer->data + offset, data, size);
+	ftsglBufferObjectBind(buffer);
 	glBufferSubData(buffer->type, offset, size, data);
+	ftsglBufferObjectUnbind(buffer);
 	return (buffer);
 }
 
@@ -42,8 +45,26 @@ t_ftsglBufferObject	*ftsglBufferObjectSync(t_ftsglBufferObject *buffer)
 {
 	if (NULL == buffer)
 		return (NULL);
+	ftsglBufferObjectBind(buffer);
 	glBufferSubData(buffer->type, 0, buffer->size, buffer->data);
+	ftsglBufferObjectUnbind(buffer);
 	return (buffer);
+}
+
+t_ftsglBufferObject	*ftsglBufferObjectBind(t_ftsglBufferObject *buffer)
+{
+	if (NULL == buffer)
+		return (NULL);
+	glBindBuffer(buffer->type, buffer->addr);
+	return ;
+}
+
+t_ftsglBufferObject	*ftsglBufferObjectUnbind(t_ftsglBufferObject *buffer)
+{
+	if (NULL == buffer)
+		return (NULL);
+	glBindBuffer(buffer->type, 0);
+	return ;
 }
 
 void	ftsglBufferObjectDestroy(t_ftsglBufferObject *buffer)
