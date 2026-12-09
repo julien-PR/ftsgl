@@ -13,6 +13,8 @@ t_ftsglVao	ftsglVaoGen();
 
 t_ftsglVao	*ftsglVaoBind(t_ftsglVao *vao);
 
+t_ftsglVao	*ftsglVaoUnbind(t_ftsglVao *vao);
+
 void	ftsglVaoDestroy(t_ftsglVao *vao);
 
 #endif

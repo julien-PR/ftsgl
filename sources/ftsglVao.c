@@ -16,6 +16,14 @@ t_ftsglVao *ftsglVaoBind(t_ftsglVao *vao)
 	return (vao);
 }
 
+t_ftsglVao	*ftsglVaoUnbind(t_ftsglVao *vao)
+{
+	if (NULL == vao)
+		return (NULL);
+	glBindVertexArray(0);
+	return (vao);
+}
+
 void	ftsglVaoDestroy(t_ftsglVao *vao)
 {
 	if (NULL == vao)
